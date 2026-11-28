@@ -174,9 +174,9 @@ func _process(delta: float) -> void:
 #region BEHAVIOUR
 
 func _physics_process(delta: float) -> void:
+	gather_info()
 	if distance_squared_to_player > MAX_ACT_DISTANCE ** 2:
 		return
-	gather_info()
 	check_for_mode_change_triggers()
 	check_for_state_change()
 	head.look_towards(last_known_player_position)
