@@ -6,6 +6,8 @@ class_name EnemyType
 @export var max_hp:int = 100
 ##Speed at which the enemy moves
 @export var speed:float = 1.5
+##Speed multiplier while the enemy is sprinting
+@export var sprint_multiplier:float = 2
 ##Time the enemy will wait between shots. Only matters if greater than
 ##weapon cooldown. Makes little sense when using an automatic weapon.
 ##Mostly so pistol can have no cooldown

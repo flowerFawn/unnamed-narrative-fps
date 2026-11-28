@@ -136,7 +136,7 @@ level = NodePath("..")
 metadata/_custom_type_script = "uid://cfbv5j06c4l4j"
 
 [node name="StrategyPoint" type="Marker3D" parent="StrategyPointGroup2" unique_id=841021772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.211768, -3.1671066, -6.260071)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.044166, -3.4479294, -6.260071)
 script = ExtResource("3_kahmw")
 type = 2
 metadata/_custom_type_script = "uid://cybksx0q1t5jg"
@@ -220,7 +220,7 @@ type = 1
 metadata/_custom_type_script = "uid://cybksx0q1t5jg"
 
 [node name="Player" parent="." unique_id=202432036 instance=ExtResource("5_d570x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.84671, 3.1719313, 27.980133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.87863, 3.1719313, 58.92413)
 
 [node name="EnemyGroup1" type="Node3D" parent="." unique_id=238687854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.78954, -1.6020508, 49.407124)

@@ -138,6 +138,9 @@ var is_pathfinding:bool
 var is_shooting:bool
 ##If the enemy is currently unable to shoot due to it's own cooldown
 var is_on_shot_cooldown:bool = false
+##If the enemy is moving at a faster speed
+var is_sprinting:bool = false
+
 
 func _ready() -> void:
 	setup()
@@ -184,7 +187,10 @@ func _physics_process(delta: float) -> void:
 		consider_shooting()
 	match state:
 		EnemyState.WALKING:
-			moving_physics_process(delta)
+			if not is_sprinting:
+				moving_physics_process(delta)
+			else:
+				moving_physics_process(delta, enemy_type.sprint_multiplier)
 		EnemyState.AIRTIME:
 			airtime_physics_process(delta)
 		EnemyState.SHOOTING:
@@ -193,9 +199,9 @@ func _physics_process(delta: float) -> void:
 			idle_physics_process(delta)
 	move_and_slide()
 	
-func moving_physics_process(delta:float) -> void:
+func moving_physics_process(delta:float, multiplier:float = 1) -> void:
 	velocity = global_position.direction_to(pathfinding_agent.get_next_path_position())
-	velocity *= speed
+	velocity *= speed * multiplier
 	if not is_on_floor():
 		velocity.y = -level.GRAVITY
 
@@ -227,6 +233,7 @@ func update_pathfinding() -> void:
 		EnemyMode.STRATEGIC_POSITIONING:
 			goal_point = goal_strategy_point.global_position
 	pathfinding_agent.target_position = goal_point
+	print("this is happening yes")
 	
 	
 ##Checks if the enemy needs to change state, and changes it if so
@@ -323,33 +330,49 @@ func set_mode(new_mode:EnemyMode, context:ModeChangeContext = ModeChangeContext.
 		EnemyMode.SIMPLE_SHOOTING:
 			is_pathfinding = false
 			is_shooting = true
+			is_sprinting = false
 		EnemyMode.SIMPLE_POSITIONING:
 			is_pathfinding = true
-			is_shooting = true
+			is_shooting = false
+			is_sprinting = true
 			goal_point = level.player.global_position
 		EnemyMode.SIMPLE_SEARCHING:
 			is_pathfinding = true
 			is_shooting = false
+			is_sprinting = false
 			goal_point = last_known_player_position
 		EnemyMode.STRATEGIC_POSITIONING:
 			is_pathfinding = true
-			is_shooting = true
 			match context:
 				ModeChangeContext.NA, ModeChangeContext.START:
 					goal_strategy_point = strategy_points.get_closest_point(global_position)
+					is_sprinting = false
+					is_shooting = false
 				ModeChangeContext.REPOSITION:
 					goal_strategy_point = strategy_points.get_closest_point_parameters(
 						last_known_player_position, StrategyPoint.StrategyType.SHOOTING_POINT, StrategyPointGroup.LineOfSightMode.REQUIRED)
+					is_sprinting = false
+					is_shooting = true
 				ModeChangeContext.RETREAT:
 					goal_strategy_point = strategy_points.get_closest_point_parameters(
 						global_position, StrategyPoint.StrategyType.ANY, StrategyPointGroup.LineOfSightMode.REQUIRED_NOT)
-				ModeChangeContext.FLEE, ModeChangeContext.RELOAD:
+					is_sprinting = true
+					is_shooting = false
+				ModeChangeContext.RELOAD:
 					goal_strategy_point = strategy_points.get_closest_point_parameters(
 						global_position, StrategyPoint.StrategyType.COVER, StrategyPointGroup.LineOfSightMode.REQUIRED_NOT)
+					is_sprinting = false
+					is_shooting = false
+				ModeChangeContext.FLEE:
+					goal_strategy_point = strategy_points.get_closest_point_parameters(
+						global_position, StrategyPoint.StrategyType.COVER, StrategyPointGroup.LineOfSightMode.REQUIRED_NOT)
+					is_sprinting = true
+					is_shooting = false
 			goal_strategy_point.occupy()
 		EnemyMode.STRATEGIC_SHOOTING:
 			is_pathfinding = false
 			is_shooting = true
+			is_sprinting = false
 	update_pathfinding()
 			
 			
