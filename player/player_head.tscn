@@ -18,6 +18,11 @@ script = ExtResource("2_gfdtn")
 weapon_mesh = NodePath("../WeaponMesh")
 metadata/_custom_type_script = "uid://dbxqiemf2tbbs"
 
+[node name="Knife" type="Node3D" parent="PlayerWeaponHandler" unique_id=1207868233]
+script = ExtResource("3_l8da5")
+weapon_info = ExtResource("8_bsssf")
+metadata/_custom_type_script = "uid://bs40pe42iot7c"
+
 [node name="Pistol" type="Node3D" parent="PlayerWeaponHandler" unique_id=2028381733]
 script = ExtResource("3_5yk4i")
 weapon_info = ExtResource("4_n6qio")
@@ -32,11 +37,6 @@ metadata/_custom_type_script = "uid://c52dnyvcyv6bk"
 script = ExtResource("3_5yk4i")
 weapon_info = ExtResource("6_bsssf")
 metadata/_custom_type_script = "uid://c52dnyvcyv6bk"
-
-[node name="WeaponMelee" type="Node3D" parent="PlayerWeaponHandler" unique_id=1207868233]
-script = ExtResource("3_l8da5")
-weapon_info = ExtResource("8_bsssf")
-metadata/_custom_type_script = "uid://bs40pe42iot7c"
 
 [node name="PlayerHeadCamera" type="Camera3D" parent="." unique_id=563557059]
 

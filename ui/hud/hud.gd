@@ -19,6 +19,9 @@ func _process(delta: float) -> void:
 
 func update_hud() -> void:
 	hp_label.text = str(player.current_hp)
-	ammo_label.text = str(weapon_handler.current_weapon_ammo) + "/" + str(weapon_handler.current_weapon_max_ammo)
+	if weapon_handler.current_weapon.weapon_info.uses_ammo:
+		ammo_label.text = str(weapon_handler.current_weapon_ammo) + "/" + str(weapon_handler.current_weapon_max_ammo)
+	else:
+		ammo_label.text = "---"
 	if player.current_hp <= 0:
 		death_tint.visible = true

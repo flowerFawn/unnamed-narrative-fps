@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://jkbyjgxvt3w8"]
+
+[ext_resource type="ArrayMesh" uid="uid://ddhl0fdssjmii" path="res://weapons/models/knife.tres" id="1_3hgss"]
+[ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="2_wbp5n"]
+
+[resource]
+script = ExtResource("2_wbp5n")
+name = "Knife"
+damage = 15
+cooldown = 0.2
+range = 1.5
+uses_ammo = false
+mag_size = 1
+mesh = ExtResource("1_3hgss")
+metadata/_custom_type_script = "uid://spf2elj4s0kt"
