@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://dbxqiemf2tbbs" path="res://player/weapon_handler.gd" id="2_gfdtn"]
 [ext_resource type="Script" uid="uid://c52dnyvcyv6bk" path="res://weapons/scripts/gun.gd" id="3_5yk4i"]
 [ext_resource type="Script" uid="uid://bs40pe42iot7c" path="res://weapons/scripts/melee.gd" id="3_l8da5"]
-[ext_resource type="Resource" uid="uid://hivwbexs808b" path="res://weapons/resources/Wrench.tres" id="4_5yk4i"]
 [ext_resource type="Resource" uid="uid://d1a18glwpd3sp" path="res://weapons/resources/Auto Rifle.tres" id="4_gfdtn"]
 [ext_resource type="Resource" uid="uid://4jr44hepu3pe" path="res://weapons/resources/Pistol.tres" id="4_n6qio"]
 [ext_resource type="Resource" uid="uid://dfvb1oqrqcqxy" path="res://weapons/resources/Player Sniper.tres" id="6_bsssf"]
+[ext_resource type="Resource" uid="uid://jkbyjgxvt3w8" path="res://weapons/resources/Knife.tres" id="8_bsssf"]
 [ext_resource type="ArrayMesh" uid="uid://cytrnjk1jke5s" path="res://weapons/models/pistol.tres" id="9_bsssf"]
 
 [node name="PlayerHead" type="Node3D" unique_id=943587034]
@@ -35,7 +35,7 @@ metadata/_custom_type_script = "uid://c52dnyvcyv6bk"
 
 [node name="WeaponMelee" type="Node3D" parent="PlayerWeaponHandler" unique_id=1207868233]
 script = ExtResource("3_l8da5")
-weapon_info = ExtResource("4_5yk4i")
+weapon_info = ExtResource("8_bsssf")
 metadata/_custom_type_script = "uid://bs40pe42iot7c"
 
 [node name="PlayerHeadCamera" type="Camera3D" parent="." unique_id=563557059]

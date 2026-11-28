@@ -233,7 +233,6 @@ func update_pathfinding() -> void:
 		EnemyMode.STRATEGIC_POSITIONING:
 			goal_point = goal_strategy_point.global_position
 	pathfinding_agent.target_position = goal_point
-	print("this is happening yes")
 	
 	
 ##Checks if the enemy needs to change state, and changes it if so

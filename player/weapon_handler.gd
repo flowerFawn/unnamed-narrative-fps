@@ -56,11 +56,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var new_index:int
 	if event.is_pressed() and event.as_text().is_valid_int():
 		new_index = int(event.as_text())
-		print(new_index)
 		if new_index == 0:
 			new_index = 10
 		new_index -= 1
 		selected_weapon_index = new_index
-		print(selected_weapon_index)
-		print(current_weapon)
 		

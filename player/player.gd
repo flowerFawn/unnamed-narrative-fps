@@ -86,7 +86,6 @@ func check_for_state_change() -> void:
 		if Input.is_action_pressed("Sprint"):
 			set_state(PlayerState.SPRINTING)
 		elif Input.is_action_just_pressed("Crouch"):
-			print("yes")
 			set_state(PlayerState.CROUCHING)
 	elif state == PlayerState.SPRINTING:
 		if not Input.is_action_pressed("Sprint"):
@@ -104,7 +103,6 @@ func start_jump() -> void:
 	
 	
 func start_crouch() -> void:
-	print("starting crouch")
 	standing_collision.disabled = true
 	crouching_collision.disabled = false
 	head.position = Vector3.ZERO
