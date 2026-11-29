@@ -4,13 +4,19 @@
 [ext_resource type="ArrayMesh" uid="uid://cytrnjk1jke5s" path="res://weapons/models/pistol.tres" id="2_l2go8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmthy"]
-size = Vector3(0.23503113, 0.27926636, 0.38451385)
+size = Vector3(0.145, 0.189, 0.395)
 
-[node name="WeaponDrop" type="Area3D" unique_id=610402049 node_paths=PackedStringArray("mesh")]
-collision_layer = 0
-collision_mask = 2
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2go8"]
+size = Vector3(0.275, 0.252, 0.6)
+
+[node name="ItemWeaponDrop" type="RigidBody3D" unique_id=759495878 node_paths=PackedStringArray("mesh", "area")]
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 5
 script = ExtResource("1_3m74n")
 mesh = NodePath("MeshInstance3D")
+area = NodePath("Area3D")
+metadata/_custom_type_script = "uid://hasmuloddm3w"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=405170935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009468079, 0.035354614, 0.05664867)
@@ -19,4 +25,8 @@ shape = SubResource("BoxShape3D_vmthy")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=539052049]
 mesh = ExtResource("2_l2go8")
 
-[connection signal="body_entered" from="." to="." method="body_entered"]
+[node name="Area3D" type="Area3D" parent="." unique_id=784334763]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1672995734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.041984424, 0)
+shape = SubResource("BoxShape3D_l2go8")

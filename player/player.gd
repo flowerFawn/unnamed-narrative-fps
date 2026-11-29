@@ -156,7 +156,7 @@ func die():
 	remove_child(head)
 	corpse_body.add_child(head)
 	head.position = Vector3.ZERO
-	get_tree().current_scene.add_child(corpse_body)
+	level.items.add_child(corpse_body)
 	corpse_body.global_position = global_position
 	corpse_body.apply_impulse(Vector3(randf(), randf(), randf()) * 100)
 	corpse_body.apply_impulse(velocity * 50)

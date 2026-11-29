@@ -6,11 +6,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmthy"]
 size = Vector3(0.5, 0.15, 0.5)
 
-[node name="Medkit" type="Area3D" unique_id=1298285707]
-collision_layer = 0
-collision_mask = 2
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlrlm"]
+size = Vector3(0.56, 0.222, 0.56)
+
+[node name="ItemMedkit" type="RigidBody3D" unique_id=1331321441 node_paths=PackedStringArray("area")]
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 5
 script = ExtResource("1_uaoio")
 heal_value = 100
+area = NodePath("Area3D")
+metadata/_custom_type_script = "uid://7jb4sqi0ugur"
 
 [node name="medkit" parent="." unique_id=266680599 instance=ExtResource("1_0x77m")]
 
@@ -18,4 +24,8 @@ heal_value = 100
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03590771, 0)
 shape = SubResource("BoxShape3D_vmthy")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="Area3D" type="Area3D" parent="." unique_id=181809380]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1981089345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09236427, 0)
+shape = SubResource("BoxShape3D_mlrlm")

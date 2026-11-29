@@ -6,10 +6,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_dhqx5"]
 size = Vector3(0.67230225, 0.7976074, 1.1583252)
 
-[node name="AmmoBox" type="Area3D" unique_id=1055264765]
-collision_layer = 0
-collision_mask = 2
+[sub_resource type="BoxShape3D" id="BoxShape3D_y8mhm"]
+size = Vector3(0.835, 0.8221992, 1.295)
+
+[node name="ItemAmmoBox" type="RigidBody3D" unique_id=1744670285 node_paths=PackedStringArray("area")]
+collision_layer = 3
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 5
 script = ExtResource("1_nbjpr")
+area = NodePath("Area3D")
+metadata/_custom_type_script = "uid://dyg77bw3807ff"
 
 [node name="ammo box" parent="." unique_id=1516838410 instance=ExtResource("2_0houm")]
 
@@ -17,4 +24,8 @@ script = ExtResource("1_nbjpr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0025939941, 0.061157227, 0.0010375977)
 shape = SubResource("BoxShape3D_dhqx5")
 
-[connection signal="body_entered" from="." to="." method="on_body_entered"]
+[node name="Area3D" type="Area3D" parent="." unique_id=1601446456]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1717215885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09236427, 0)
+shape = SubResource("BoxShape3D_y8mhm")

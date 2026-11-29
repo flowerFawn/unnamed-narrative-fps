@@ -1,4 +1,4 @@
-extends Item
+extends InteractableItem
 class_name ItemMedkit
 
 signal heal_player
@@ -8,9 +8,10 @@ signal heal_player
 
 func _ready() -> void:
 	heal_player.connect(SignalCarrier.heal_player_received)
+	super()
 
 
-func _on_body_entered(body: Node3D) -> void:
+func _on_body_entered(body: Node) -> void:
 	if body is Player:
 		heal_player.emit(heal_value)
-	queue_free()
+		queue_free()

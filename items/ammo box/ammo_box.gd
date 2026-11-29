@@ -1,4 +1,4 @@
-extends Item
+extends InteractableItem
 class_name ItemAmmoBox
 
 signal add_player_ammo(weapon_type:WeaponInfo, ammo_count:int)
@@ -10,8 +10,9 @@ signal add_player_ammo(weapon_type:WeaponInfo, ammo_count:int)
 
 func _ready() -> void:
 	add_player_ammo.connect(SignalCarrier.add_player_ammo_received)
+	super()
 
-func on_body_entered(body: Node3D) -> void:
+func _on_body_entered(body: Node) -> void:
 	if body is Player:
 		add_player_ammo.emit(weapon_type, ammo_count)
-	queue_free()
+		queue_free()

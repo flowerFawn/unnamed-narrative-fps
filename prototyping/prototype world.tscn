@@ -10,6 +10,9 @@
 [ext_resource type="Script" uid="uid://cybksx0q1t5jg" path="res://world/strategy_point.gd" id="7_8y3gp"]
 [ext_resource type="Resource" uid="uid://b2jbp06lix7w6" path="res://enemies/enemy types/Pistol Enemy.tres" id="7_m83a0"]
 [ext_resource type="Resource" uid="uid://ckop36f4a34jc" path="res://enemies/enemy types/Auto Rifle 2 Enemy.tres" id="7_sm2w2"]
+[ext_resource type="Resource" uid="uid://bnbs1elca1i8s" path="res://enemies/enemy types/cultists/Sniper Cultist.tres" id="9_oqlt8"]
+[ext_resource type="PackedScene" uid="uid://c4dln0b1oxrcv" path="res://items/ammo box/ammo_box.tscn" id="11_m83a0"]
+[ext_resource type="Resource" uid="uid://4jr44hepu3pe" path="res://weapons/resources/Pistol.tres" id="12_sm2w2"]
 
 [sub_resource type="Animation" id="Animation_3avtf"]
 length = 0.001
@@ -114,11 +117,13 @@ geometry_collision_mask = 4294967041
 border_size = 0.25
 agent_radius = 0.75
 
-[node name="World" type="Node3D" unique_id=332592426 node_paths=PackedStringArray("player")]
+[node name="World" type="Node3D" unique_id=332592426 node_paths=PackedStringArray("player", "items")]
 script = ExtResource("1_fo570")
 player = NodePath("CharacterBody3D")
+items = NodePath("Items")
 
 [node name="CharacterBody3D" parent="." unique_id=202432036 node_paths=PackedStringArray("level") instance=ExtResource("1_28p7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.431709, 1.0106201, 8.326553)
 level = NodePath("..")
 
 [node name="Targets" type="Node3D" parent="." unique_id=549373909]
@@ -189,7 +194,7 @@ level = NodePath("..")
 
 [node name="Enemy6" parent="." unique_id=2030660698 node_paths=PackedStringArray("strategy_points", "level") instance=ExtResource("4_8e06d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.089836, 4.0948534, -14.119246)
-enemy_type = ExtResource("7_m83a0")
+enemy_type = ExtResource("9_oqlt8")
 strategy_points = NodePath("../Node3D")
 level = NodePath("..")
 
@@ -274,3 +279,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.043554, -2.0178285, -18.8
 script = ExtResource("7_8y3gp")
 type = 1
 metadata/_custom_type_script = "uid://cybksx0q1t5jg"
+
+[node name="Items" type="Node3D" parent="." unique_id=542729489]
+
+[node name="ItemAmmoBox" parent="Items" unique_id=1744670285 instance=ExtResource("11_m83a0")]
+transform = Transform3D(0.82189155, -0.2966135, -0.48632786, 0.1466964, 0.9351544, -0.32243866, 0.5504312, 0.19366707, 0.8121075, 15.063603, 1.0006335, 4.4449267)
+weapon_type = ExtResource("12_sm2w2")
+ammo_count = 24
