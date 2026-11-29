@@ -507,5 +507,8 @@ func get_hit(damage:float) -> void:
 func die() -> void:
 	if goal_strategy_point != null:
 		goal_strategy_point.leave()
+	var weapon_drop:Node3D = ItemWeaponDrop.create_weapon_drop(enemy_type.weapon_type)
+	level.items.add_child(weapon_drop)
+	weapon_drop.global_position = global_position
 	weapon.cleanup()
 	queue_free()

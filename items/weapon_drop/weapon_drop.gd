@@ -23,3 +23,12 @@ func body_entered(body: Node3D):
 		unlock_player_weapon.emit(weapon)
 		add_player_ammo.emit(weapon, ammo_count)
 	queue_free()
+	
+	
+static func create_weapon_drop(given_weapon:WeaponInfo, given_ammo_count:int = -1) -> ItemWeaponDrop:
+	var new_weapon_drop:ItemWeaponDrop = load("uid://debk5hg4faih2").instantiate()
+	new_weapon_drop.weapon = given_weapon
+	new_weapon_drop.ammo_count = given_ammo_count
+	return new_weapon_drop
+	
+	
