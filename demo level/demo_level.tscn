@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dus02csk3648q" path="res://demo level/demo level.glb" id="2_4x33c"]
 [ext_resource type="Script" uid="uid://cybksx0q1t5jg" path="res://world/strategy_point.gd" id="3_kahmw"]
 [ext_resource type="PackedScene" uid="uid://cxkbqcnn3cje0" path="res://enemies/enemy.tscn" id="3_nxb1t"]
+[ext_resource type="PackedScene" uid="uid://debk5hg4faih2" path="res://items/weapon_drop/weapon_drop.tscn" id="5_663gq"]
 [ext_resource type="PackedScene" uid="uid://byque4w54oowj" path="res://player/player.tscn" id="5_d570x"]
 [ext_resource type="Script" uid="uid://cfbv5j06c4l4j" path="res://world/strategy_point_group.gd" id="6_kahmw"]
 [ext_resource type="PackedScene" uid="uid://beyh52lg63for" path="res://demo level/objects/shack.glb" id="7_d4kp4"]
@@ -41,6 +42,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.3678, 0.4624195, 54.31555)
 
 [node name="Area3D2" parent="Items" unique_id=1783777930 instance=ExtResource("17_myhgk")]
 transform = Transform3D(0.8545513, 0, -0.519367, 0, 1, 0, 0.519367, 0, 0.8545513, -17.94396, 15.654177, 28.691538)
+
+[node name="AmmoBox" parent="Items" unique_id=1055264765 instance=ExtResource("19_focb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.34387, 0.7937327, 54.62085)
+weapon_type = ExtResource("20_663gq")
+ammo_count = 36
+
+[node name="WeaponDrop" parent="Items" unique_id=610402049 instance=ExtResource("5_663gq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.66061, 1.4096426, 62.67572)
+weapon = ExtResource("20_663gq")
 
 [node name="StrategyPointGroup" type="Node3D" parent="." unique_id=1742644460 node_paths=PackedStringArray("level")]
 script = ExtResource("6_kahmw")
@@ -352,8 +362,3 @@ transform = Transform3D(-0.99383795, 0, 0.110843025, 0, 1, 0, -0.110843025, 0, -
 
 [node name="military van" parent="NavigationRegion3D" unique_id=2121715028 instance=ExtResource("15_yvt3i")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -39.232178, 1.4147216, -41.082153)
-
-[node name="AmmoBox" parent="." unique_id=1055264765 instance=ExtResource("19_focb7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.34387, 0.7937327, 54.62085)
-weapon_type = ExtResource("20_663gq")
-ammo_count = 36

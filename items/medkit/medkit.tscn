@@ -6,7 +6,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmthy"]
 size = Vector3(0.5, 0.15, 0.5)
 
-[node name="Area3D" type="Area3D" unique_id=1298285707]
+[node name="Medkit" type="Area3D" unique_id=1298285707]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_uaoio")

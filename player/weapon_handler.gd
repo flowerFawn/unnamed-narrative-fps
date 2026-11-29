@@ -12,9 +12,10 @@ var current_weapon_index:int:
 		return current_weapon_index
 	set(value):
 		if value < weapons.size():
-			current_weapon_index = value
-			current_weapon = weapons[current_weapon_index]
-			weapon_mesh.mesh = current_weapon.weapon_info.mesh
+			if weapon_unlocks[value]:
+				current_weapon_index = value
+				current_weapon = weapons[current_weapon_index]
+				weapon_mesh.mesh = current_weapon.weapon_info.mesh
 ##Reference to the currently current weapon
 var current_weapon:Weapon
 
@@ -22,7 +23,7 @@ var weapons:Array[Weapon]
 
 var weapon_ammo_supplies:Array[int]
 
-
+var weapon_unlocks:Array[bool]
 
 
 var current_weapon_ammo:int:
@@ -40,10 +41,11 @@ var current_weapon_ammo_supply:int:
 func _ready() -> void:
 	weapons.assign(get_children(false))
 	weapon_ammo_supplies.resize(weapons.size())
-	weapon_ammo_supplies.fill(100)
-	print(weapon_ammo_supplies)
+	weapon_unlocks.resize(weapons.size())
+	weapon_unlocks[0] = true
 	current_weapon_index = 0
 	SignalCarrier.add_player_ammo.connect(add_ammo)
+	SignalCarrier.unlock_player_weapon.connect(trigger_weapon_unlock)
 
 func _physics_process(delta: float) -> void:
 	#if click is held down
@@ -72,12 +74,23 @@ func get_index_from_weapon(given_weapon_info:WeaponInfo) -> int:
 			return i
 	return -1
 
-
+##Adds ammo to the weapon the player is using with the same
+##name as the given_weapon
 func add_ammo(given_weapon:WeaponInfo, ammo_count:int = -1):
 	var weapon_index:int = get_index_from_weapon(given_weapon)
 	if ammo_count == -1:
 		ammo_count = given_weapon.mag_size
-	weapon_ammo_supplies[weapon_index] += ammo_count
+	if weapon_index != -1:
+		weapon_ammo_supplies[weapon_index] += ammo_count
+	
+	
+##if there is a locked player weapon with the name of given weapon,
+##unlocks said weapon
+func trigger_weapon_unlock(given_weapon:WeaponInfo):
+	var weapon_index:int = get_index_from_weapon(given_weapon)
+	if weapon_index != -1:
+		weapon_unlocks[weapon_index] = true
+	
 
 ##Calls to attempt a shot in the weapon. If the weapon is on cooldown, this will
 ##not shoot
