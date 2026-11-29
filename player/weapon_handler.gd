@@ -69,7 +69,7 @@ func _physics_process(delta: float) -> void:
 ##This is intended.
 ##If there is no weapons with the same name, returns -1
 func get_index_from_weapon(given_weapon_info:WeaponInfo) -> int:
-	for i in range(0, weapons.size() - 1):
+	for i in range(0, weapons.size()):
 		if weapons[i].weapon_info.name == given_weapon_info.name:
 			return i
 	return -1
