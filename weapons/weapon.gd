@@ -31,8 +31,11 @@ var reload_timer:Timer
 
 ##If the weapon is currently on cooldown and cannot be used
 var on_cooldown:bool = false
-##
+##Ammo currently in the chamber
 var current_ammo:int
+##Ammo to be loaded in when the reload finishes.
+##Used when the player reloads with less ammo than a full mag
+var ammo_to_load:int
 
 ##Collision layer the weapon attempts to hit in addition to  the environment.
 ##2 is player, 3 is enemy. By default targets player, enemies overwrite to 2
@@ -88,22 +91,29 @@ func _shot_visuals() -> void:
 	pass
 	
 
-##If the weapon can start to be reloaded, starts the reload timer
-func attempt_reload() -> void:
+##If the weapon can start to be reloaded, starts the reload timer.
+##Returns a boolean of if the reload was successful
+func attempt_reload(ammo_used:int = -1) -> bool:
 	if not weapon_info.uses_ammo:
-		return
+		return false
 	#if not already reloading, and mag not full
 	if reload_timer.is_stopped() and current_ammo != weapon_info.mag_size:
-		_start_reload()
+		_start_reload(ammo_used)
+		return true
+	else:
+		return false
 		
 		
-func _start_reload() -> void:
+func _start_reload(ammo_used:int = -1) -> void:
+	if ammo_used == -1:
+		ammo_used = weapon_info.mag_size
+	ammo_to_load = ammo_used
 	current_ammo = 0
 	reload_started.emit()
 	reload_timer.start()
 
 func _reload_finished() -> void:
-	current_ammo = weapon_info.mag_size
+	current_ammo = ammo_to_load #will usually be the mag size
 	reload_finished.emit()
 
 ##Creates a decal from the given packed scene at the given point in global space

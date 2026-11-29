@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4dln0b1oxrcv"]
+
+[ext_resource type="Script" uid="uid://dyg77bw3807ff" path="res://items/ammo box/ammo_box.gd" id="1_nbjpr"]
+[ext_resource type="PackedScene" uid="uid://h2fs5t25j4im" path="res://items/ammo box/ammo box.glb" id="2_0houm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhqx5"]
+size = Vector3(0.67230225, 0.7976074, 1.1583252)
+
+[node name="AmmoBox" type="Area3D" unique_id=1055264765]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_nbjpr")
+
+[node name="ammo box" parent="." unique_id=1516838410 instance=ExtResource("2_0houm")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1793195371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0025939941, 0.061157227, 0.0010375977)
+shape = SubResource("BoxShape3D_dhqx5")
+
+[connection signal="body_entered" from="." to="." method="on_body_entered"]

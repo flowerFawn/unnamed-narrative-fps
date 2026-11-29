@@ -38,6 +38,12 @@ var state:PlayerState
 var current_hp:int = MAX_HP
 
 
+func _ready() -> void:
+	setup()
+	
+	
+func setup() -> void:
+	SignalCarrier.heal_player.connect(get_healed)
 
 
 func _physics_process(delta: float) -> void:

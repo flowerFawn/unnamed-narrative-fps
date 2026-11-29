@@ -1,11 +1,16 @@
 extends Item
-class_name ItemsMedkit
+class_name ItemMedkit
+
+signal heal_player
 
 ##Amount this medkit will heal for
 @export var heal_value:int
 
+func _ready() -> void:
+	heal_player.connect(SignalCarrier.heal_player_received)
+
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
-		body.get_healed(heal_value)
+		heal_player.emit(heal_value)
 	queue_free()

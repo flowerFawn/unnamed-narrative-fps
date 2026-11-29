@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://cjq6tmfaw3m6c" path="res://ui/hud/hud.gd" id="1_4d6w6"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_xmswo"]
 
-[node name="HudLayer" type="CanvasLayer" unique_id=1006490498 node_paths=PackedStringArray("hp_label", "ammo_label", "death_tint")]
+[node name="HudLayer" type="CanvasLayer" unique_id=1006490498 node_paths=PackedStringArray("hp_label", "ammo_label", "ammo_supply_label", "death_tint")]
 script = ExtResource("1_4d6w6")
 hp_label = NodePath("Hud/HBoxContainer/PanelContainer/HPLabel")
-ammo_label = NodePath("Hud/HBoxContainer2/PanelContainer/AmmoLabel")
+ammo_label = NodePath("Hud/HBoxContainer2/PanelContainer/HBoxContainer/AmmoLabel")
+ammo_supply_label = NodePath("Hud/HBoxContainer2/PanelContainer/HBoxContainer/AmmoSupplyLabel")
 death_tint = NodePath("Hud/DeathTint")
 
 [node name="Hud" type="Control" parent="." unique_id=1163480573]
@@ -72,10 +73,23 @@ grow_vertical = 0
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 
-[node name="AmmoLabel" type="Label" parent="Hud/HBoxContainer2/PanelContainer" unique_id=669914320]
+[node name="HBoxContainer" type="HBoxContainer" parent="Hud/HBoxContainer2/PanelContainer" unique_id=1841639536]
 layout_mode = 2
+alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="Hud/HBoxContainer2/PanelContainer/HBoxContainer" unique_id=669914320]
+layout_mode = 2
+size_flags_horizontal = 6
 theme_override_font_sizes/font_size = 64
-text = "n/n"
+text = "x/y"
+horizontal_alignment = 1
+
+[node name="AmmoSupplyLabel" type="Label" parent="Hud/HBoxContainer2/PanelContainer/HBoxContainer" unique_id=9966604]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "nnn"
 horizontal_alignment = 1
 
 [node name="DeathTint" type="ColorRect" parent="Hud" unique_id=552324765]
