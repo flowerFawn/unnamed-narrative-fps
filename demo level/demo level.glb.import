@@ -43,6 +43,9 @@ _subresources={
 "nodes": {
 "PATH:Plane": {
 "generate/physics": true
+},
+"PATH:Plane_001": {
+"generate/physics": true
 }
 }
 }

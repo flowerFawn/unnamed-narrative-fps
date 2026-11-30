@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://bjmmvbarcw42u"]
+
+[ext_resource type="Script" uid="uid://d2rqnjgk20ffv" path="res://enemies/enemy_type.gd" id="1_62rss"]
+[ext_resource type="Resource" uid="uid://4jr44hepu3pe" path="res://weapons/resources/Pistol.tres" id="2_0e7cq"]
+
+[resource]
+script = ExtResource("1_62rss")
+max_hp = 25
+shot_cooldown = 0.5
+time_to_notice = 0.3
+player_location_update_rate = 0.15
+weapon_type = ExtResource("2_0e7cq")
+strategy_use = 3
+enemy_behaviour = 1
+retreat_hp = 20.0
+sight_distance = 4.0
+metadata/_custom_type_script = "uid://d2rqnjgk20ffv"
