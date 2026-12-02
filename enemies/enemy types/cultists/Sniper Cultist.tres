@@ -12,4 +12,5 @@ player_location_update_rate = 1.0
 weapon_type = ExtResource("2_rmh2g")
 strategy_use = 4
 sight_distance = 80.0
+hearing_distance = 0.0
 metadata/_custom_type_script = "uid://d2rqnjgk20ffv"
