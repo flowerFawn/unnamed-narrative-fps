@@ -7,6 +7,7 @@ class_name Weapon
 
 signal reload_started()
 signal reload_finished()
+signal sound_made(source_position:Vector3, loudness:int)
 
 ##Type of automatic shooting
 ##Manual:Currently same as semi
@@ -49,6 +50,7 @@ func _ready() -> void:
 	if weapon_info.uses_ammo:
 		reload_timer = create_timer(weapon_info.reload_time, _reload_finished)
 		add_child(reload_timer)
+	sound_made.connect(SignalCarrier.sound_made_received)
 	setup()
 	
 	
@@ -89,6 +91,10 @@ func _shoot() -> void:
 ##Subroutine that handles visuals for the weapon. Overwritten by subclasses
 func _shot_visuals() -> void:
 	pass
+	
+	
+func make_sound(loudness:int = 1):
+	sound_made.emit(global_position, loudness)
 	
 
 ##If the weapon can start to be reloaded, starts the reload timer.

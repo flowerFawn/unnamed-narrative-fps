@@ -100,6 +100,9 @@ var goal_strategy_type:StrategyPoint.StrategyType
 var goal_strategy_point:StrategyPoint
 ##Specific point in global space the enemy wants to move towards
 var goal_point:Vector3
+##Position the enemy will search for
+var search_point:Vector3
+
 
 ##If the enemy has unbroken line of sight to the player
 var has_line_of_sight:bool = false
@@ -163,6 +166,8 @@ func setup() -> void:
 	head.add_child(weapon)
 	weapon.reload_started.connect(mode_change_trigger_reload_started)
 	weapon.reload_finished.connect(mode_change_trigger_reload_finished)
+	SignalCarrier.sound_made.connect(mode_change_trigger_sound_heard)
+	search_point = global_position
 	match enemy_type.strategy_use:
 		StrategyUse.NONE, StrategyUse.FALLBACK:
 			set_mode(EnemyMode.SIMPLE_POSITIONING)
@@ -229,7 +234,8 @@ func update_pathfinding() -> void:
 				direction_from_player_to_enemy = direction_from_player_to_enemy * sqrt(desired_shooting_distance_squared)
 				goal_point = level.player.global_position + direction_from_player_to_enemy
 		EnemyMode.SIMPLE_SEARCHING:
-			goal_point = last_known_player_position
+			goal_point = search_point
+			pass
 		EnemyMode.STRATEGIC_POSITIONING:
 			goal_point = goal_strategy_point.global_position
 	pathfinding_agent.target_position = goal_point
@@ -315,6 +321,7 @@ func update_player_distance() -> void:
 func update_known_player_position() -> void:
 	if has_line_of_sight:
 		last_known_player_position = level.player.head.global_position
+		search_point = last_known_player_position
 			
 ##sets the state
 func set_state(new_state:EnemyState) -> void:
@@ -339,7 +346,8 @@ func set_mode(new_mode:EnemyMode, context:ModeChangeContext = ModeChangeContext.
 			is_pathfinding = true
 			is_shooting = false
 			is_sprinting = false
-			goal_point = last_known_player_position
+			#goal_point = last_known_player_position
+			goal_point = search_point
 		EnemyMode.STRATEGIC_POSITIONING:
 			is_pathfinding = true
 			match context:
@@ -471,6 +479,19 @@ func mode_change_trigger_reload_finished() -> void:
 			set_mode(EnemyMode.STRATEGIC_POSITIONING, ModeChangeContext.REPOSITION)
 		StrategyUse.FULL:
 			pass
+			
+			
+func mode_change_trigger_sound_heard(source_position:Vector3, loudness:int) -> void:
+	print("sound heard mode change")
+	if global_position.distance_squared_to(source_position) <= enemy_type.hearing_distance ** 2:
+		match enemy_type.strategy_use:
+			StrategyUse.NONE, StrategyUse.START, StrategyUse.BOTH, StrategyUse.FALLBACK:
+				if mode == EnemyMode.SIMPLE_SEARCHING:
+					set_mode(EnemyMode.SIMPLE_SEARCHING, ModeChangeContext.NA, )
+					search_point = source_position
+			StrategyUse.FULL:
+				pass
+	
 
 #endregion
 

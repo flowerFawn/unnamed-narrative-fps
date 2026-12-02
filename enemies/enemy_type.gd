@@ -33,3 +33,5 @@ class_name EnemyType
 @export var retreat_hp:float = 0
 ##How far the line of sight raycast for this enemy can be
 @export var sight_distance:float = 30
+##How far away the enemy can hear sounds
+@export var hearing_distance:float = 30
