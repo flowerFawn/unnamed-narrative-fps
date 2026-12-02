@@ -5,6 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cytrnjk1jke5s" path="res://weapons/models/pistol.tres" id="3_orwns"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vmthy"]
+radius = 0.4
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y8mhm"]
