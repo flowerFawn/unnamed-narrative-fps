@@ -23,7 +23,9 @@ enum PlayerState{
 	DISABLED,
 }
 
-
+##Starting rotation of the player, in degrees
+@export var start_yaw:int = 0
+@export_group("Base")
 ##Head node of the player. Controls the camera and the players pitch/yaw.
 @export var head:PlayerHead
 ##Collision used when the player is standing
@@ -44,6 +46,7 @@ func _ready() -> void:
 	
 func setup() -> void:
 	SignalCarrier.heal_player.connect(get_healed)
+	head.yaw = deg_to_rad(start_yaw)
 
 
 func _physics_process(delta: float) -> void:
