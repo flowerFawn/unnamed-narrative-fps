@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponInfo" format=3 uid="uid://dfvb1oqrqcqxy"]
 
-[ext_resource type="ArrayMesh" uid="uid://dsm3km6f0upow" path="res://weapons/models/sniper.tres" id="1_77jr2"]
+[ext_resource type="ArrayMesh" uid="uid://qlehpbtcrdrp" path="res://weapons/models/better sniper.tres" id="1_77jr2"]
 [ext_resource type="Script" uid="uid://spf2elj4s0kt" path="res://weapons/weapon_info.gd" id="2_1unox"]
 [ext_resource type="PackedScene" uid="uid://b8art13p6snog" path="res://weapons/decal.tscn" id="3_kkrms"]
 
