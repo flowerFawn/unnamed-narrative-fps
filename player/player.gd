@@ -15,6 +15,9 @@ const PLAYER_HEAD_STANDING_POSITION:Vector3 = Vector3(0, 0.75, 0)
 
 const MAX_HP:int = 100
 
+signal sound_made(source_position:Vector3, loudness:int)
+
+
 enum PlayerState{
 	WALKING,
 	SPRINTING,
@@ -46,6 +49,7 @@ func _ready() -> void:
 	
 func setup() -> void:
 	SignalCarrier.heal_player.connect(get_healed)
+	sound_made.connect(SignalCarrier.sound_made_received)
 	head.yaw = deg_to_rad(start_yaw)
 
 
@@ -123,6 +127,11 @@ func leave_crouch() -> void:
 	crouching_collision.disabled = true
 	head.position = PLAYER_HEAD_STANDING_POSITION
 	state = PlayerState.WALKING
+	
+	
+func _on_footstep_timer_timeout() -> void:
+	if state == PlayerState.SPRINTING:
+		sound_made.emit(global_position, 2)
 	
 				
 ##Sets the player's state to a new state

@@ -39,4 +39,9 @@ mesh = SubResource("CapsuleMesh_vmthy")
 player = NodePath("..")
 weapon_handler = NodePath("../PlayerHead/PlayerWeaponHandler")
 
+[node name="FootstepTimer" type="Timer" parent="." unique_id=1575279297]
+autostart = true
+
+[connection signal="timeout" from="FootstepTimer" to="." method="_on_footstep_timer_timeout"]
+
 [editable path="PlayerHead"]
