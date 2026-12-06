@@ -8,21 +8,20 @@
 [ext_resource type="PackedScene" uid="uid://byque4w54oowj" path="res://player/player.tscn" id="6_uq6oo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vmthy"]
-size = Vector3(15.494873, 3.784546, 16.685974)
+size = Vector3(15.494873, 3.9150085, 16.685974)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vmthy"]
 size = Vector3(15.347748, 3.8722534, 17.252686)
 
-[node name="Level" type="Node3D" unique_id=620357834 node_paths=PackedStringArray("player", "items")]
+[node name="Level" type="Node3D" unique_id=620357834 node_paths=PackedStringArray("items")]
 script = ExtResource("1_wg8tc")
-player = NodePath("")
 items = NodePath("Items")
 metadata/_custom_type_script = "uid://d1nxfhsy68l3r"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1119521093]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2055234280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3787842, -1.9285278, -0.80892944)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3787842, -1.8632965, -0.80892944)
 shape = SubResource("BoxShape3D_vmthy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1087589129]
@@ -32,15 +31,15 @@ mesh = SubResource("BoxMesh_vmthy")
 [node name="Items" type="Node3D" parent="." unique_id=1631809355]
 
 [node name="ItemWeaponDrop" parent="Items" unique_id=759495878 instance=ExtResource("2_il5gj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14168358, 0.01365779, -0.177495)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.14168358, 1.4330456, -0.177495)
 weapon = ExtResource("3_vm80v")
 
 [node name="ItemWeaponDrop2" parent="Items" unique_id=1697316628 instance=ExtResource("2_il5gj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.143249, 0.01365779, -0.87538004)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.143249, 1.4330456, -0.87538004)
 weapon = ExtResource("4_4qbil")
 
 [node name="ItemWeaponDrop3" parent="Items" unique_id=497752953 instance=ExtResource("2_il5gj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1679761, 0.01365779, 0.7228489)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1679761, 1.4330456, 0.7228489)
 weapon = ExtResource("5_bhuta")
 
 [node name="Player" parent="." unique_id=202432036 instance=ExtResource("6_uq6oo")]

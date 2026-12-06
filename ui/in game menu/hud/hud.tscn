@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bxpcg6bobpvyo"]
+
+[ext_resource type="Script" uid="uid://cjq6tmfaw3m6c" path="res://ui/in game menu/hud/hud.gd" id="1_ayul0"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_alsol"]
+
+[node name="Hud" type="Control" unique_id=1163480573 node_paths=PackedStringArray("hp_label", "ammo_label", "ammo_supply_label", "death_tint")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ayul0")
+hp_label = NodePath("HBoxContainer/PanelContainer/HPLabel")
+ammo_label = NodePath("HBoxContainer2/PanelContainer/HBoxContainer/AmmoLabel")
+ammo_supply_label = NodePath("HBoxContainer2/PanelContainer/HBoxContainer/AmmoSupplyLabel")
+death_tint = NodePath("DeathTint")
+
+[node name="Crosshair" type="TextureRect" parent="." unique_id=1266657256]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_alsol")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=720918348]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=1384951172]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="HBoxContainer/PanelContainer" unique_id=1322017171]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "100"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1451687494]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2" unique_id=1010475932]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/PanelContainer" unique_id=1841639536]
+layout_mode = 2
+alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=669914320]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 64
+text = "x/y"
+horizontal_alignment = 1
+
+[node name="AmmoSupplyLabel" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=9966604]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "nnn"
+horizontal_alignment = 1
+
+[node name="DeathTint" type="ColorRect" parent="." unique_id=552324765]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.57, 0.1026, 0.1026, 0.627451)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dfyn3bcgi6x8q"]
+
+[ext_resource type="Script" uid="uid://drn64oqqrrmdv" path="res://ui/in game menu/ingame_menu.gd" id="1_q86ra"]
+[ext_resource type="PackedScene" uid="uid://bxpcg6bobpvyo" path="res://ui/in game menu/hud/hud.tscn" id="2_3miiv"]
+[ext_resource type="PackedScene" uid="uid://c847k2esvkck1" path="res://ui/in game menu/pause menu/pause_menu.tscn" id="3_eljbg"]
+
+[node name="IngameMenuLayer" type="CanvasLayer" unique_id=931660376 node_paths=PackedStringArray("hud", "pause_menu")]
+process_mode = 3
+script = ExtResource("1_q86ra")
+hud = NodePath("Hud")
+pause_menu = NodePath("PauseMenu")
+
+[node name="Hud" parent="." unique_id=1163480573 instance=ExtResource("2_3miiv")]
+
+[node name="PauseMenu" parent="." unique_id=1851096846 instance=ExtResource("3_eljbg")]

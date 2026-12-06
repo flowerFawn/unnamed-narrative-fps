@@ -1,10 +1,10 @@
-extends CanvasLayer
+extends Control
 class_name HUD
 
 ##Reference to player
-@export var player:Player
+var player:Player
 ##Reference to player weaponhandler
-@export var weapon_handler:PlayerWeaponHandler
+var weapon_handler:PlayerWeaponHandler
 
 @export_group("Internal")
 ##Label that displays hp
