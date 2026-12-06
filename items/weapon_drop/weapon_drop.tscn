@@ -23,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009468079, 0.035354614, 0.0
 shape = SubResource("BoxShape3D_vmthy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=539052049]
+layers = 16
 mesh = ExtResource("2_l2go8")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=784334763]

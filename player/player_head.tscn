@@ -42,4 +42,5 @@ metadata/_custom_type_script = "uid://c52dnyvcyv6bk"
 
 [node name="WeaponMesh" type="MeshInstance3D" parent="." unique_id=1775684637]
 transform = Transform3D(-0.9682304, 0, -0.25005975, 0, 1, 0, 0.25005975, 0, -0.9682304, 0.19586402, -0.09522346, -0.123045444)
+layers = 8
 mesh = ExtResource("9_bsssf")
