@@ -10,10 +10,15 @@ const SPRINT_MULTIPLIER:float = 1.5
 const CROUCH_MULTIPLIER:float = 0.5
 const JUMP_VERTICAL_FORCE:float = 3
 const JUMP_HORIZONTAL_MULTIPLIER:float = 1.2
+##Stamina used per second while sprinting
+const STAMINA_COST:float = 15
+##Stamina not gained per second while not sprinting
+const STAMINA_GAIN:float = 10
 
 const PLAYER_HEAD_STANDING_POSITION:Vector3 = Vector3(0, 0.75, 0)
 
 const MAX_HP:int = 100
+const MAX_STAMINA:int = 100
 
 signal sound_made(source_position:Vector3, loudness:int)
 
@@ -35,13 +40,21 @@ enum PlayerState{
 @export var standing_collision:CollisionShape3D
 ##Collision used when the player is crouching
 @export var crouching_collision:CollisionShape3D
+##Timer for stamina cooldown
+@export var stamina_cooldown_timer:Timer
 
 
 ##State of the player
 var state:PlayerState
+##Previous state of the player
+var previous_state:PlayerState
 ##current hp of the player
 var current_hp:int = MAX_HP
-
+##current stamina of the player
+var current_stamina:float = MAX_STAMINA
+##if the player is currently not sprinting and not gaining stamina.
+##true for an amount of time after the player stops sprinting
+var on_stamina_cooldown:bool = false
 
 func _ready() -> void:
 	setup()
@@ -55,6 +68,7 @@ func setup() -> void:
 
 func _physics_process(delta: float) -> void:
 	#checks if state needs to change at the start of this frame
+	do_stamina(delta)
 	check_for_state_change()
 	#runs the process for the current state
 	match state:
@@ -96,12 +110,12 @@ func check_for_state_change() -> void:
 		if Input.is_action_just_pressed("Jump"):
 			start_jump()
 	if state == PlayerState.WALKING:
-		if Input.is_action_pressed("Sprint"):
+		if Input.is_action_pressed("Sprint") and current_stamina >= 5:
 			set_state(PlayerState.SPRINTING)
 		elif Input.is_action_just_pressed("Crouch"):
 			set_state(PlayerState.CROUCHING)
 	elif state == PlayerState.SPRINTING:
-		if not Input.is_action_pressed("Sprint"):
+		if not Input.is_action_pressed("Sprint") or current_stamina <= 0:
 			set_state(PlayerState.WALKING)
 	elif state == PlayerState.CROUCHING:
 		if not Input.is_action_pressed("Crouch"):
@@ -128,6 +142,16 @@ func leave_crouch() -> void:
 	head.position = PLAYER_HEAD_STANDING_POSITION
 	state = PlayerState.WALKING
 	
+func do_stamina(delta:float) -> void:
+	if (state == PlayerState.SPRINTING) or (state == PlayerState.AIRTIME and previous_state == PlayerState.SPRINTING):
+		current_stamina -= STAMINA_COST * delta
+	elif state != PlayerState.AIRTIME and not on_stamina_cooldown:
+		current_stamina += STAMINA_GAIN * delta
+	current_stamina = clamp(current_stamina, 0, MAX_STAMINA)
+	
+	
+func stamina_cooldown_finished() -> void:
+	on_stamina_cooldown = false
 	
 func _on_footstep_timer_timeout() -> void:
 	if state == PlayerState.SPRINTING:
@@ -138,10 +162,14 @@ func _on_footstep_timer_timeout() -> void:
 func set_state(new_state:PlayerState) -> void:
 	if state == new_state:
 		return
-	match state: #checks previous state
+	previous_state = state
+	state = new_state
+	match previous_state: #checks previous state
 		PlayerState.CROUCHING:
 			leave_crouch()
-	state = new_state
+		PlayerState.SPRINTING:
+			on_stamina_cooldown = true
+			stamina_cooldown_timer.start()
 	match new_state:
 		PlayerState.CROUCHING:
 			start_crouch()

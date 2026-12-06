@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cjq6tmfaw3m6c" path="res://ui/in game menu/hud/hud.gd" id="1_ayul0"]
 [ext_resource type="Texture2D" uid="uid://5opubws6cdsg" path="res://ui/in game menu/hud/placeholder_crosshair.png" id="2_ayul0"]
 
-[node name="Hud" type="Control" unique_id=1163480573 node_paths=PackedStringArray("hp_label", "ammo_label", "ammo_supply_label", "death_tint")]
+[node name="Hud" type="Control" unique_id=1163480573 node_paths=PackedStringArray("hp_label", "ammo_label", "ammo_supply_label", "stamina_label", "death_tint")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ayul0")
-hp_label = NodePath("HBoxContainer/PanelContainer/HPLabel")
+hp_label = NodePath("VBoxContainer/HBoxContainer/PanelContainer/HPLabel")
 ammo_label = NodePath("HBoxContainer2/PanelContainer/HBoxContainer/AmmoLabel")
 ammo_supply_label = NodePath("HBoxContainer2/PanelContainer/HBoxContainer/AmmoSupplyLabel")
+stamina_label = NodePath("VBoxContainer/HBoxContainer2/PanelContainer/StaminaLabel")
 death_tint = NodePath("DeathTint")
 
 [node name="Crosshair" type="TextureRect" parent="." unique_id=1266657256]
@@ -34,21 +35,39 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_ayul0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=720918348]
-custom_minimum_size = Vector2(250, 100)
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=397323576]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
+anchors_preset = -1
+anchor_top = 0.85
+anchor_right = 0.135
 anchor_bottom = 1.0
-offset_top = -40.0
-offset_right = 40.0
+offset_top = -100.0
+offset_right = 250.0
 grow_vertical = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=1384951172]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1653763937]
 custom_minimum_size = Vector2(250, 100)
 layout_mode = 2
 
-[node name="HPLabel" type="Label" parent="HBoxContainer/PanelContainer" unique_id=1322017171]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1083073069]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+
+[node name="StaminaLabel" type="Label" parent="VBoxContainer/HBoxContainer2/PanelContainer" unique_id=553169859]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "100"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=720918348]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer" unique_id=1384951172]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="VBoxContainer/HBoxContainer/PanelContainer" unique_id=1322017171]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "100"
