@@ -3,6 +3,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6pr5"]
 resource_name = "Pistol body"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.36180347, 0.36180347, 0.36180347, 1)
 metallic = 0.1
 roughness = 0.9
@@ -10,11 +11,13 @@ roughness = 0.9
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wte18"]
 resource_name = "Pistol grip"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.20602503, 0.20602503, 0.20602503, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4qd7"]
 resource_name = "Pistol metal"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.52763075, 0.52763075, 0.52763075, 1)
 metallic = 0.5
 roughness = 0.6

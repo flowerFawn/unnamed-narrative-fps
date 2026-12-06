@@ -3,11 +3,13 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6adm1"]
 resource_name = "Wood"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.46732867, 0.27525386, 0.24146889, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sh4l3"]
 resource_name = "Body Metal"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.22109815, 0.22109815, 0.22109815, 1)
 metallic = 0.6
 roughness = 0.6
@@ -15,6 +17,7 @@ roughness = 0.6
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3od5"]
 resource_name = "Scope Metal"
 cull_mode = 2
+no_depth_test = true
 albedo_color = Color(0.71355, 0.71355, 0.71355, 1)
 metallic = 0.7
 roughness = 0.5
