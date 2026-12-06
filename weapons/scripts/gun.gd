@@ -28,7 +28,7 @@ func _shoot() -> void:
 		if not target.is_in_group(&"damagable"):
 			_decal_visual(ray.get_collision_point(), weapon_info.weapon_decal, global_rotation + Vector3(PI / 2, 0, 0))
 	ray.queue_free()
-	make_sound()
+	make_sound(weapon_info.weapon_loudness)
 
 func _shot_visuals() -> void:
 	var trail_instance:MeshInstance3D = MeshInstance3D.new()

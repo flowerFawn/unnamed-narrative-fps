@@ -29,7 +29,9 @@ enum WeaponType {
 ##Semi:Shoots once each time the trigger is pulled/mouse clicked
 ##Full:Shoots when the trigger is pulled and the weapon is not on cooldown
 @export var auto_mode:Weapon.AutoMode
-
+##Loudness of the weapon. 1 is almost silent, 3 is quiet, 4 is standard, 5 is loud.
+##Affects effective hearing distance
+@export var weapon_loudness:int = 4
 
 ##How an enemy will behave when using this weapon
 @export_group("AI Behaviour")

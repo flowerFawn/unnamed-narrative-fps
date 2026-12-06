@@ -93,7 +93,7 @@ func _shot_visuals() -> void:
 	pass
 	
 	
-func make_sound(loudness:int = 1):
+func make_sound(loudness:int):
 	sound_made.emit(global_position, loudness)
 	
 

@@ -17,5 +17,5 @@ func add_player_ammo_received(weapon_type:WeaponInfo, ammo_count:int):
 func unlock_player_weapon_received(weapon_type:WeaponInfo):
 	unlock_player_weapon.emit(weapon_type)
 	
-func sound_made_received(source_position:Vector3, loudness:int = 1):
+func sound_made_received(source_position:Vector3, loudness:int):
 	sound_made.emit(source_position, loudness)

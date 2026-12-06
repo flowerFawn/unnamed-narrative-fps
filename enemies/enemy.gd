@@ -482,8 +482,13 @@ func mode_change_trigger_reload_finished() -> void:
 			
 			
 func mode_change_trigger_sound_heard(source_position:Vector3, loudness:int) -> void:
-	print("sound heard mode change")
-	if global_position.distance_squared_to(source_position) <= enemy_type.hearing_distance ** 2:
+	#print("sound heard mode change")
+	var effective_hearing_distance:float
+	var effective_hearing_distance_squared:float
+	effective_hearing_distance = enemy_type.hearing_distance * get_effective_hearing_distance_modifier(loudness)
+	print(effective_hearing_distance)
+	effective_hearing_distance_squared = effective_hearing_distance ** 2
+	if global_position.distance_squared_to(source_position) <= effective_hearing_distance_squared:
 		match enemy_type.strategy_use:
 			StrategyUse.NONE, StrategyUse.START, StrategyUse.BOTH, StrategyUse.FALLBACK:
 				if mode == EnemyMode.SIMPLE_SEARCHING:
@@ -491,10 +496,14 @@ func mode_change_trigger_sound_heard(source_position:Vector3, loudness:int) -> v
 					search_point = source_position
 			StrategyUse.FULL:
 				pass
-	
+
+
 
 #endregion
 
+
+func get_effective_hearing_distance_modifier(loudness:int) -> float:
+	return (0.1 * (loudness + 2) * (loudness - 4)) + 1
 
 func consider_shooting() -> void:
 	if distance_squared_to_player <= weapon_range_distance_squared:
