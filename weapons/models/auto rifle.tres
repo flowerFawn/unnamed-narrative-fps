@@ -1,7 +1,6 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://c2j5kj052wr6y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wce8b"]
-no_depth_test = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4u4uk"]
 _surfaces = [{

@@ -3,7 +3,6 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vvad"]
 resource_name = "Blade"
 cull_mode = 2
-no_depth_test = true
 albedo_color = Color(0.40200922, 0.40200922, 0.40200922, 1)
 metallic = 1.0
 roughness = 0.5
@@ -11,7 +10,6 @@ roughness = 0.5
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0ldw"]
 resource_name = "Handle"
 cull_mode = 2
-no_depth_test = true
 albedo_color = Color(0.30150223, 0.14870633, 0.091511086, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ii562"]
