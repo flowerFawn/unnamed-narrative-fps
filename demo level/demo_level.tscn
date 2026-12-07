@@ -672,7 +672,7 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -99.72414, 0.85815567, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.03888, 0.21612899, -25.176004)
 
 [node name="pot" parent="NavigationRegion3D" unique_id=169047103 instance=ExtResource("20_663gq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.042755, 1.3569703, -25.193796)
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -64.042755, 0.93340003, -25.193796)
 
 [node name="military crate" parent="NavigationRegion3D" unique_id=698184911 instance=ExtResource("23_vfrn1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.264648, 0.45507813, 42.7984)
