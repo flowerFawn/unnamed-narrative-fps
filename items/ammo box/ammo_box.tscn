@@ -10,7 +10,7 @@ size = Vector3(0.67230225, 0.7976074, 1.1583252)
 size = Vector3(0.835, 0.8221992, 1.295)
 
 [node name="ItemAmmoBox" type="RigidBody3D" unique_id=1744670285 node_paths=PackedStringArray("area")]
-collision_layer = 3
+collision_layer = 0
 collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 5

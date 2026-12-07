@@ -10,6 +10,7 @@ size = Vector3(0.145, 0.189, 0.395)
 size = Vector3(0.275, 0.252, 0.6)
 
 [node name="ItemWeaponDrop" type="RigidBody3D" unique_id=759495878 node_paths=PackedStringArray("mesh", "area")]
+collision_layer = 0
 collision_mask = 3
 contact_monitor = true
 max_contacts_reported = 5
