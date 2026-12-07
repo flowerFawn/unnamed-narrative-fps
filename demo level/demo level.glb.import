@@ -40,6 +40,23 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Grass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://materials/foliage.tres",
+"use_external/path": "uid://datnxykcg23r"
+},
+"Leaves": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://materials/foliage.tres",
+"use_external/path": "uid://datnxykcg23r"
+},
+"Wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://materials/wood.tres",
+"use_external/path": "uid://tpjln4j5edlx"
+}
+},
 "nodes": {
 "PATH:Plane": {
 "generate/physics": true
